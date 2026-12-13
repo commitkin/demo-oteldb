@@ -1,0 +1,29 @@
+Commitkin / downstream compatibility
+https://github.com/commitkin/demo-confighttp/pull/1/checks?check_run_id=151242492433
+Production App commitkin (2043789), comparison 01a27144-8031-77ca-a79f-fcccc1651035
+https://github.com/commitkin/demo-oteldb/actions/runs/49165052272
+Consumer 68d94e6e9615135cd60f18ff0fe27158e7552870
+Base ab4817f0a5af96fb1280a69cb3c3db5a6a64f0f2 (Collector 14e28ceff708)
+Head fb932af0d0074eca33d3b63ae7b0901751ea4b0e (Collector 3c16cbc614bc)
+Proposed merge 66ef3bb0924332da45354256f9575f32a04f82d6
+Head and merge tree 1bc1eba2357a0b31a141c6e0278bd87b05c9463e
+
+go test -v -run '^TestConfigUnmarshalCustomFields$' ./otelcolmod/prometheusremotewritereceiver
+The runner adds -mod=readonly -json -count=1. This is the adapted OTelDB
+test from PR 1432, limited to endpoint and time_threshold. See README.md.
+
+Selected lines from the consumer Actions workflow, in order.
+The first attempt uses the base. The second and third use the proposed merge.
+The selected_version label is the requirement replaced by the installed ZIP.
+
+downstream	Run downstream tests	2026-12-13T21:17:31.6251521Z   COMMITKIN_GO_IMAGE: golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+downstream	Run downstream tests	2026-12-13T21:17:31.6263635Z   COMMITKIN_BINARY_SHA256: 0accea92adf72b7af9e8e5aeb730fbad86e4e63132eae56aa07f83d7d604424b
+downstream	Run downstream tests	2026-12-13T21:18:48.1874900Z COMMITKIN_PACKAGE {"artifact":"8c637e71ef474b4fde2b08c6d99d3cd37e0f757d6c769dda73d621491e76cf76","dependencies":"e4a909ae1c18b29b5732ef7ffa01cb82ae889c3c43cb4a72fb26e4ee55be8879","installed":"8c637e71ef474b4fde2b08c6d99d3cd37e0f757d6c769dda73d621491e76cf76","selected_version":"v0.159.0"}
+downstream	Run downstream tests	2026-12-13T21:18:48.1876709Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:19:14.1188846Z COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+downstream	Run downstream tests	2026-12-13T21:19:23.5301860Z COMMITKIN_PACKAGE {"artifact":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","dependencies":"e4a909ae1c18b29b5732ef7ffa01cb82ae889c3c43cb4a72fb26e4ee55be8879","installed":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","selected_version":"v0.159.0"}
+downstream	Run downstream tests	2026-12-13T21:19:23.5303681Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:19:49.1422600Z COMMITKIN_RESULTS {"Passed":0,"Failures":["github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver TestConfigUnmarshalCustomFields config_custom_test.go:18: Error Trace:\t/work/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18 Error:      \tNot equal: expected: 100000h0m0s actual  : 24h0m0s Test:       \tTestConfigUnmarshalCustomFields"]}
+downstream	Run downstream tests	2026-12-13T21:19:57.8384154Z COMMITKIN_PACKAGE {"artifact":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","dependencies":"e4a909ae1c18b29b5732ef7ffa01cb82ae889c3c43cb4a72fb26e4ee55be8879","installed":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","selected_version":"v0.159.0"}
+downstream	Run downstream tests	2026-12-13T21:19:57.8388018Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:20:23.6405149Z COMMITKIN_RESULTS {"Passed":0,"Failures":["github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver TestConfigUnmarshalCustomFields config_custom_test.go:18: Error Trace:\t/work/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18 Error:      \tNot equal: expected: 100000h0m0s actual  : 24h0m0s Test:       \tTestConfigUnmarshalCustomFields"]}

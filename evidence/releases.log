@@ -1,0 +1,93 @@
+Supplemental local release checks, Go 1.27.5 darwin/arm64
+These are separate from the Commitkin comparison. The published modules
+can raise other dependency versions, including confmap. Only the parent
+and candidate ZIP comparison fixes all other selected modules.
+
+Adapted TestConfigUnmarshalCustomFields, OTelDB f169ea9465eb.
+Each release used go mod edit -require, go mod tidy, then
+go test -count=1 -run '^TestConfigUnmarshalCustomFields$' ./otelcolmod/prometheusremotewritereceiver
+
+Published v0.159.0
+go.opentelemetry.io/collector/config/confighttp v0.159.0
+go.opentelemetry.io/collector/confmap v1.65.0
+ok  	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.272s
+Published v0.160.0
+go.opentelemetry.io/collector/config/confighttp v0.160.0
+go.opentelemetry.io/collector/confmap v1.66.0
+--- FAIL: TestConfigUnmarshalCustomFields (0.00s)
+    config_custom_test.go:18: 
+        	Error Trace:	v160/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18
+        	Error:      	Not equal: 
+        	            	expected: 100000h0m0s
+        	            	actual  : 24h0m0s
+        	Test:       	TestConfigUnmarshalCustomFields
+FAIL
+FAIL	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.315s
+FAIL
+exit 1
+Published v0.161.0
+go.opentelemetry.io/collector/config/confighttp v0.161.0
+go.opentelemetry.io/collector/confmap v1.67.0
+--- FAIL: TestConfigUnmarshalCustomFields (0.00s)
+    config_custom_test.go:18: 
+        	Error Trace:	v161/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18
+        	Error:      	Not equal: 
+        	            	expected: 100000h0m0s
+        	            	actual  : 24h0m0s
+        	Test:       	TestConfigUnmarshalCustomFields
+FAIL
+FAIL	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.214s
+FAIL
+exit 1
+Published v0.162.0
+go.opentelemetry.io/collector/config/confighttp v0.162.0
+go.opentelemetry.io/collector/confmap v1.68.0
+--- FAIL: TestConfigUnmarshalCustomFields (0.00s)
+    config_custom_test.go:18: 
+        	Error Trace:	v162/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18
+        	Error:      	Not equal: 
+        	            	expected: 100000h0m0s
+        	            	actual  : 24h0m0s
+        	Test:       	TestConfigUnmarshalCustomFields
+FAIL
+FAIL	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.213s
+FAIL
+exit 1
+Published v0.163.0
+go.opentelemetry.io/collector/config/confighttp v0.163.0
+go.opentelemetry.io/collector/confmap v1.69.0
+--- FAIL: TestConfigUnmarshalCustomFields (0.00s)
+    config_custom_test.go:18: 
+        	Error Trace:	v163/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:18
+        	Error:      	Not equal: 
+        	            	expected: 100000h0m0s
+        	            	actual  : 24h0m0s
+        	Test:       	TestConfigUnmarshalCustomFields
+FAIL
+FAIL	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.233s
+FAIL
+exit 1
+
+Original unmodified TestConfigUnmarshalCustomFields, including keepalive.
+OTelDB fe599797fa48 module graph trimmed to the same source subset.
+Published confighttp v0.163.0 with confmap v1.69.0, go test -count=1 -v
+-run '^TestConfigUnmarshalCustomFields$' ./otelcolmod/prometheusremotewritereceiver
+
+Receiver source from f169ea9465eb
+=== RUN   TestConfigUnmarshalCustomFields
+    config_custom_test.go:19: 
+        	Error Trace:	release/otelcolmod/prometheusremotewritereceiver/config_custom_test.go:19
+        	Error:      	Not equal: 
+        	            	expected: 100000h0m0s
+        	            	actual  : 24h0m0s
+        	Test:       	TestConfigUnmarshalCustomFields
+--- FAIL: TestConfigUnmarshalCustomFields (0.00s)
+FAIL
+FAIL	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.314s
+FAIL
+
+Only config.go from fe599797fa48
+=== RUN   TestConfigUnmarshalCustomFields
+--- PASS: TestConfigUnmarshalCustomFields (0.00s)
+PASS
+ok  	github.com/oteldb/oteldb/otelcolmod/prometheusremotewritereceiver	0.239s

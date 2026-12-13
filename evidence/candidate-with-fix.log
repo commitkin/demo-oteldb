@@ -1,0 +1,18 @@
+Separate local control, Linux amd64, Go 1.27.5
+Image golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Commitkin Go suite from commitkin/commitkin 0bda097299995611b4059b0a10232cfe463e9fa6
+Same test selection, source files and module graph as demo-oteldb 68d94e6e9615135cd60f18ff0fe27158e7552870.
+The control used a new container with local Go build and module caches.
+Only receiver config.go changed from f169ea9465eb4ec75e8562ce1d1009c9a392c885
+to fe599797fa486b43ccbaaef9d88a74571e4bbc60 from oteldb/oteldb PR 1432.
+The candidate ZIP was built locally with the same suite from the demo tree at
+fb932af0d0074eca33d3b63ae7b0901751ea4b0e. Compare the installed ZIP SHA-256
+and non-target dependency digest below with both production candidate runs.
+
+go test -v -run '^TestConfigUnmarshalCustomFields$' ./otelcolmod/prometheusremotewritereceiver
+The suite adds -mod=readonly -json -count=1.
+
+candidate:control
+COMMITKIN_PACKAGE {"artifact":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","dependencies":"e4a909ae1c18b29b5732ef7ffa01cb82ae889c3c43cb4a72fb26e4ee55be8879","installed":"2637b4c430bf7f0ed2d429f7bcc47a7353ad7cdf108e1b7fc9be21008aee7a2a","selected_version":"v0.159.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
